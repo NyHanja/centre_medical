@@ -19,6 +19,8 @@ import mg.itu.annotation.Param;
 import mg.itu.annotation.UrlMapping;
 import mg.itu.session.Session;
 import mg.itu.view.ModelAndView;
+import mg.centre.messagerie.Producteur;
+import mg.centre.util.Config;
 
 /**
  * CRUD des patients, reserve aux medecins.
@@ -66,6 +68,7 @@ public class PatientController {
         }
         try {
             int id = patientDAO.insert(p);
+            demanderQrCode(id);
             return Vue.redirection("/patients/fiche?id=" + id);
         } catch (SQLException e) {
             return Vue.erreurTechnique(e);
@@ -231,6 +234,16 @@ public class PatientController {
         mv.addAttribut("role", session.get("role"));
         mv.addAttribut("csrf", Csrf.jeton(session));
         return mv;
+    }
+
+        /** Envoie l'id du patient dans la queue RabbitMQ : le consumer generera le QR code. */
+    private void demanderQrCode(int id) {
+        try {
+            Producteur.envoyer(Config.get("rabbitmq.queue"), String.valueOf(id));
+        } catch (Exception e) {
+            System.err.println("RabbitMQ indisponible : QR code du patient " + id
+                    + " non demande (" + e.getMessage() + ")");
+        }
     }
 
     /** Page liste, avec un message facultatif (ex : resume des QR codes). */
