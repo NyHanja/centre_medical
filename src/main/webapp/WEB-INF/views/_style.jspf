@@ -15,4 +15,7 @@
     .succes { background: #e6f4ea; color: #1e6b34; padding: 10px; border-radius: 4px; }
     table   { width: 100%; border-collapse: collapse; margin-top: 15px; }
     th, td  { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; }
+
+    .consultation { border: 1px solid #ddd; border-radius: 6px; padding: 10px 15px; margin: 12px 0; }
+    .consultation h3 { margin: 4px 0 8px; }
 </style>
