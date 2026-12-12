@@ -74,7 +74,7 @@ public class GenerateurQrCode {
         Path fichier = fichier(id);
         Files.createDirectories(fichier.getParent());
 
-        String contenu = Config.get("app.urlBase") + "patient/" + id;
+        String contenu = Config.get("fiche.url") + "?id=" + id;
         creerImage(contenu, fichier);
         dao.updateQrCode(id, id + "/" + fichier.getFileName());
         System.out.println("QR code cree : " + fichier + "  ->  " + contenu);

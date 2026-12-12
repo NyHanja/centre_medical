@@ -1,6 +1,7 @@
-<%@ page import="mg.centre.model.Patient" %>
+<%@ page import="java.util.List, mg.centre.model.*" %>
 <%
     Patient p = (Patient) request.getAttribute("patient");
+    List<Consultation> consultations = (List<Consultation>) request.getAttribute("consultations");
     String loginCompte = (String) request.getAttribute("loginCompte");
     String ctx = request.getContextPath();
 %>
@@ -30,6 +31,38 @@
         <input type="hidden" name="id" value="<%= p.getId() %>">
         <button type="submit" class="danger">Supprimer</button>
     </form>
+
+    <h2>Consultations</h2>
+    <a class="bouton" href="<%= ctx %>/consultations/nouvelle?idPatient=<%= p.getId() %>">+ Nouvelle consultation</a>
+
+    <% if (consultations.isEmpty()) { %>
+        <p>Aucune consultation pour l'instant.</p>
+    <% } %>
+    <% for (Consultation c : consultations) { %>
+        <div class="consultation">
+            <h3><%= c.getDateHeureTexte() %> &mdash; <%= Html.e(c.getEtablissement()) %></h3>
+            <p><strong>M&eacute;decin :</strong> <%= Html.e(c.getMedecin()) %></p>
+            <p>
+                <strong>Temp&eacute;rature :</strong> <%= c.getTemperature() == null ? "-" : c.getTemperature() + " &deg;C" %> |
+                <strong>Pouls :</strong> <%= c.getPouls() == null ? "-" : c.getPouls() + " /min" %> |
+                <strong>Poids :</strong> <%= c.getPoids() == null ? "-" : c.getPoids() + " kg" %> |
+                <strong>Tension :</strong> <%= c.getTension() == null ? "-" : Html.e(c.getTension()) %>
+            </p>
+            <% if (c.getPrescriptions().isEmpty()) { %>
+                <p><em>Pas d'ordonnance.</em></p>
+            <% } else { %>
+                <table>
+                    <tr><th>M&eacute;dicament</th><th>Posologie</th></tr>
+                    <% for (Prescription pr : c.getPrescriptions()) { %>
+                    <tr>
+                        <td><%= Html.e(pr.getMedicament()) %></td>
+                        <td><%= Html.e(pr.getPosologie()) %></td>
+                    </tr>
+                    <% } %>
+                </table>
+            <% } %>
+        </div>
+    <% } %>
 
     <h2>QR code</h2>
     <% String qrcodeImage = (String) request.getAttribute("qrcodeImage"); %>

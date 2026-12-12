@@ -22,6 +22,8 @@ import mg.itu.view.ModelAndView;
 import mg.centre.messagerie.Producteur;
 import mg.centre.util.Config;
 
+import mg.centre.dao.ConsultationDAO;
+
 /**
  * CRUD des patients, reserve aux medecins.
  */
@@ -31,6 +33,7 @@ public class PatientController {
     private final PatientDAO patientDAO = new PatientDAO();
     private final UtilisateurDAO utilisateurDAO = new UtilisateurDAO();
     private final GenerateurQrCode generateur = new GenerateurQrCode();
+    private final ConsultationDAO consultationDAO = new ConsultationDAO();
 
     // ---------- LISTE ----------
 
@@ -90,6 +93,7 @@ public class PatientController {
             mv.addAttribut("patient", p);
             mv.addAttribut("loginCompte", (compte == null) ? null : compte.getLogin());
             mv.addAttribut("qrcodeImage", lireImageQrCode(p));
+            mv.addAttribut("consultations", consultationDAO.findByPatient(p.getId()));
             return mv;
         } catch (SQLException e) {
             return Vue.erreurTechnique(e);
